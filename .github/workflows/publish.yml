@@ -21,7 +21,9 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       APPROVER_LOGINS: ${{ vars.DICTIONARY_APPROVER_LOGINS || github.repository_owner }}
-      READY_FILE: ${{ runner.temp }}/dictionary-ready.json
+      # READY_FILE stays unset: the `runner` context is not available in
+      # workflow-level env, and publish.py's default path is shared by both
+      # steps of this job.
     steps:
       - uses: actions/checkout@v4
         with:
